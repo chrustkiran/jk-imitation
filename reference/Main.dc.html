@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JK Western Imitation Jewelleries</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#D8B67A}a:hover{color:#F1D9A6}
+button:focus-visible,a:focus-visible{outline:2px solid #D8B67A;outline-offset:3px}
+@keyframes jkRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.jk-rise{animation:jkRise 1s cubic-bezier(.2,.7,.2,1) both}
+.jk-d1{animation-delay:1.5s}.jk-d2{animation-delay:1.65s}.jk-d4{animation-delay:2s}.jk-d5{animation-delay:2.2s}.jk-d6{animation-delay:2.4s}
+@keyframes jkIntroBg{0%,55%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes jkIntroMark{0%{opacity:0;transform:scale(.85);letter-spacing:.4em}25%{opacity:1;transform:scale(1);letter-spacing:.02em}55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
+.jk-intro{animation:jkIntroBg 2.3s ease forwards}
+.jk-intro-mark{animation:jkIntroMark 2.3s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes jkSpin3d{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+.jk-spin3d{animation:jkSpin3d 9s linear infinite;transform-style:preserve-3d}
+@keyframes jkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.jk-float{animation:jkFloat 5s ease-in-out infinite}
+@keyframes jkOrbit{to{transform:rotate(360deg)}}
+.jk-orbit{animation:jkOrbit 60s linear infinite}
+@keyframes jkDraw{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+.jk-draw{stroke-dasharray:700;stroke-dashoffset:700;animation:jkDraw 2.6s cubic-bezier(.6,0,.2,1) 1.8s forwards}
+@keyframes jkPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.jk-pop{transform-box:fill-box;transform-origin:center;animation:jkPop .6s cubic-bezier(.3,1.6,.5,1) 4.1s both}
+@keyframes jkTwinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.jk-twinkle{animation:jkTwinkle 3.2s ease-in-out infinite}
+@keyframes jkGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.jk-glow{animation:jkGlow 6s ease-in-out infinite}
+@keyframes jkMarquee{to{transform:translateX(-50%)}}
+.jk-marquee{animation:jkMarquee 28s linear infinite}
+@keyframes jkShimmer{to{background-position:200% center}}
+.jk-shimmer{background:linear-gradient(100deg,#C9A05A 20%,#F6E3B4 40%,#C9A05A 60%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:jkRise 1s cubic-bezier(.2,.7,.2,1) 1.8s both,jkShimmer 4s linear 2.8s infinite}
+@keyframes jkKenburns{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.14) translate(-2%,-2%)}100%{transform:scale(1.02) translate(0,0)}}
+.jk-kenburns{animation:jkKenburns 18s ease-in-out infinite}
+.jk-card{transition:border-color .3s,transform .3s}
+.jk-card:hover{border-color:rgba(216,182,122,.6) !important;transform:translateY(-4px)}
+.jk-card .jk-zoom{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.jk-card:hover .jk-zoom{transform:scale(1.1)}
+.jk-btn:hover{background:#F1D9A6 !important}
+.jk-ghost:hover{border-color:#D8B67A !important;color:#F1D9A6 !important}
+.jk-link:hover{color:#D8B67A !important}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;animation-delay:0s !important;transition-duration:.01ms !important}}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" style="position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: #15110E; color: #F3EAD9; font-family: 'Manrope', system-ui, sans-serif">
+
+<header style="position: absolute; top: 0; left: 0; right: 0; z-index: 20; min-height: 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px clamp(16px, 4vw, 56px); background: rgba(21, 17, 14, 0.82); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(216, 182, 122, 0.16)">
+<button onClick="{{ navHome }}" aria-label="JK Western Imitation Jewelleries, home" style="appearance: none; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D8B67A; display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', serif; font-size: 18px; font-weight: 600; color: #D8B67A">JK</span>
+<span style="display: flex; flex-direction: column; text-align: left; line-height: 1.2">
+<span style="font-family: 'Bodoni Moda', serif; font-size: 18px; font-weight: 600; letter-spacing: 0.04em">JK Western</span>
+<span style="font-size: 10px; letter-spacing: 0.26em; color: #B8AA94">IMITATION JEWELLERIES</span>
+</span>
+</button>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap">
+<button class="jk-link" onClick="{{ navHome }}" style="appearance: none; background: none; border: 0; color: #F3EAD9; font: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; padding: 12px 14px; cursor: pointer">Home</button>
+<button class="jk-link" onClick="{{ navCollections }}" style="appearance: none; background: none; border: 0; color: #F3EAD9; font: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; padding: 12px 14px; cursor: pointer">Collections</button>
+<button class="jk-ghost" aria-label="Bag, {{ bag }} items" style="appearance: none; background: none; border: 1px solid rgba(216, 182, 122, 0.35); border-radius: 999px; color: #F3EAD9; font: inherit; font-size: 14px; font-weight: 600; padding: 10px 16px; min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+<span>{{ bag }}</span>
+</button>
+</nav>
+</header>
+
+<div ref="{{ setHomeEl }}" style="position: absolute; inset: 0; overflow-y: auto; transform-origin: {{ origin }}; transform: {{ home.t }}; opacity: {{ home.o }}; visibility: {{ home.v }}; transition: {{ home.tr }}">
+<div style="height: 72px"></div>
+
+<section style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 56px clamp(20px, 5vw, 80px) 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<p class="jk-rise jk-d1" style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; color: #D8B67A">NEW SEASON · THE WESTERN EDIT</p>
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(46px, 6.2vw, 88px); line-height: 1.02; letter-spacing: -0.01em">
+<span class="jk-rise jk-d2" style="display: block">Jewellery that</span>
+<span class="jk-shimmer" style="display: block; font-style: italic">catches the light.</span>
+</h1>
+<p class="jk-rise jk-d4" style="margin: 0; max-width: 480px; font-size: 18px; line-height: 1.65; color: #B8AA94">Statement necklaces, everyday hoops and stackable bangles. Western styles you can wear from morning coffee to evening plans.</p>
+<div class="jk-rise jk-d5" style="display: flex; flex-wrap: wrap; gap: 14px">
+<button class="jk-btn" onClick="{{ openAll }}" style="appearance: none; border: 0; background: #D8B67A; color: #15110E; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; padding: 16px 28px; min-height: 52px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 10px">Explore the collection
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</button>
+<a class="jk-ghost" href="#new" style="text-decoration: none; border: 1px solid rgba(216, 182, 122, 0.4); color: #F3EAD9; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; padding: 16px 28px; min-height: 52px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center">New arrivals</a>
+</div>
+</div>
+
+<div class="jk-rise jk-d2" style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: min(500px, 100%); aspect-ratio: 1 / 1">
+<div class="jk-glow" aria-hidden="true" style="position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(216, 182, 122, 0.22), rgba(216, 182, 122, 0) 70%)"></div>
+<svg class="jk-orbit" viewBox="0 0 500 500" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<circle cx="250" cy="250" r="226" fill="none" stroke="#D8B67A" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="2 9"></circle>
+<circle cx="250" cy="250" r="176" fill="none" stroke="#D8B67A" stroke-opacity="0.16" stroke-width="1"></circle>
+<circle cx="250" cy="24" r="5" fill="#D8B67A"></circle>
+<circle cx="476" cy="250" r="3.5" fill="#E7B9A8"></circle>
+<circle cx="90" cy="410" r="4" fill="#D8B67A" fill-opacity="0.7"></circle>
+</svg>
+<svg viewBox="0 0 500 500" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path class="jk-draw" d="M70 150 C 110 430, 390 430, 430 150" fill="none" stroke="#D8B67A" stroke-width="1.6" stroke-linecap="round"></path>
+<circle class="jk-pop" cx="250" cy="374" r="10" fill="#F3EEE7" stroke="#D8B67A" stroke-width="2"></circle>
+</svg>
+<div class="jk-float" style="position: absolute; left: 25%; top: 9%; width: 50%; height: 64%">
+<div style="width: 100%; height: 100%; border-radius: 999px 999px 14px 14px; overflow: hidden; border: 1px solid rgba(216, 182, 122, 0.55); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); background: #1A1512">
+<img class="jk-kenburns" src="/_blob/ad2783de3ebb420325d7a977cf1d3032" alt="Gold chains and chunky gold hoops" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+</div>
+<svg class="jk-twinkle" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 6%; top: 12%; width: 28px; height: 28px"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#F6E3B4"></path></svg>
+<svg class="jk-twinkle" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 84%; top: 8%; width: 18px; height: 18px; animation-delay: 0.8s"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#F6E3B4"></path></svg>
+<svg class="jk-twinkle" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 88%; top: 66%; width: 24px; height: 24px; animation-delay: 1.6s"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#E7B9A8"></path></svg>
+<svg class="jk-twinkle" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 10%; top: 76%; width: 16px; height: 16px; animation-delay: 2.2s"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#F6E3B4"></path></svg>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="overflow: hidden; border-top: 1px solid rgba(216, 182, 122, 0.18); border-bottom: 1px solid rgba(216, 182, 122, 0.18); padding: 22px 0">
+<div class="jk-marquee" style="display: flex; width: max-content; gap: 48px; font-family: 'Bodoni Moda', serif; font-size: 30px; font-style: italic; color: #D8B67A; white-space: nowrap">
+<span>Necklaces</span><span>✦</span><span>Earrings</span><span>✦</span><span>Bangles</span><span>✦</span><span>Rings</span><span>✦</span><span>Necklaces</span><span>✦</span><span>Earrings</span><span>✦</span><span>Bangles</span><span>✦</span><span>Rings</span><span>✦</span>
+<span>Necklaces</span><span>✦</span><span>Earrings</span><span>✦</span><span>Bangles</span><span>✦</span><span>Rings</span><span>✦</span><span>Necklaces</span><span>✦</span><span>Earrings</span><span>✦</span><span>Bangles</span><span>✦</span><span>Rings</span><span>✦</span>
+</div>
+</div>
+
+<section style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 96px clamp(20px, 5vw, 80px) 48px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(34px, 4vw, 52px)">Shop by style</h2>
+<p style="margin: 0; max-width: 380px; color: #B8AA94; font-size: 16px; line-height: 1.6">Tap a style and the page zooms straight into that collection.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+<button class="jk-card" onClick="{{ c.open }}" style="appearance: none; background: #1F1915; border: 1px solid rgba(216, 182, 122, 0.18); border-radius: 6px; padding: 0; margin: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; width: 100%">
+<div style="aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #1A1512">
+<div class="jk-zoom" style="width: 100%; height: 100%; overflow: hidden">
+<img src="{{ c.src }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; object-position: {{ c.pos }}; transform-origin: {{ c.pos }}; transform: scale({{ c.s }})">
+</div>
+</div>
+<div style="padding: 18px 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Bodoni Moda', serif; font-size: 26px; font-weight: 500">{{ c.label }}</span>
+<span style="font-size: 13px; color: #B8AA94">{{ c.count }}</span>
+</span>
+<span style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(216, 182, 122, 0.4); display: flex; align-items: center; justify-content: center; color: #D8B67A">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</span>
+</div>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section id="new" style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 64px clamp(20px, 5vw, 80px); display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(34px, 4vw, 52px)">New arrivals</h2>
+<button class="jk-ghost" onClick="{{ openAll }}" style="appearance: none; background: none; border: 1px solid rgba(216, 182, 122, 0.4); border-radius: 999px; color: #F3EAD9; font: inherit; font-size: 14px; font-weight: 600; padding: 12px 22px; min-height: 44px; cursor: pointer">View all pieces</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px">
+<sc-for list="{{ newArrivals }}" as="p" hint-placeholder-count="4">
+<button class="jk-card" onClick="{{ p.open }}" style="appearance: none; background: #1F1915; border: 1px solid rgba(216, 182, 122, 0.18); border-radius: 6px; padding: 0; margin: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; width: 100%">
+<div style="position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #1A1512">
+<span style="position: absolute; top: 14px; left: 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #15110E; background: #E7B9A8; padding: 6px 10px; border-radius: 999px">NEW</span>
+<div class="jk-zoom" style="width: 100%; height: 100%; overflow: hidden">
+<img src="{{ p.src }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block; object-position: {{ p.pos }}; transform-origin: {{ p.pos }}; transform: scale({{ p.s }})">
+</div>
+</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #B8AA94">{{ p.catUpper }}</span>
+<span style="font-family: 'Bodoni Moda', serif; font-size: 21px; font-weight: 500">{{ p.name }}</span>
+<span style="font-size: 15px; font-weight: 600; color: #D8B67A">[PRICE]</span>
+</div>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 32px clamp(20px, 5vw, 80px) 64px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: rgba(216, 182, 122, 0.18); border: 1px solid rgba(216, 182, 122, 0.18); border-radius: 6px; overflow: hidden">
+<div style="background: #15110E; padding: 28px; display: flex; gap: 16px; align-items: flex-start">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D8B67A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17" cy="18" r="1.8"></circle></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 16px">Delivery</span><span style="color: #B8AA94; font-size: 14px; line-height: 1.5">[Delivery areas and timing]</span></div>
+</div>
+<div style="background: #15110E; padding: 28px; display: flex; gap: 16px; align-items: flex-start">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D8B67A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M7 15h3"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 16px">Payment</span><span style="color: #B8AA94; font-size: 14px; line-height: 1.5">[Cash on delivery / card / bank transfer]</span></div>
+</div>
+<div style="background: #15110E; padding: 28px; display: flex; gap: 16px; align-items: flex-start">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D8B67A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 16px">Easy ordering</span><span style="color: #B8AA94; font-size: 14px; line-height: 1.5">Order on the site, WhatsApp or Instagram</span></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 64px clamp(20px, 5vw, 80px) 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; border: 1px solid rgba(216, 182, 122, 0.25)">
+<img class="jk-kenburns" src="/_blob/c556caebf66bf782aac41a6ebe45c992" alt="Crystal-set gold bangles, rings and earrings" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-style: italic; font-size: clamp(34px, 4vw, 54px); line-height: 1.12; color: #F3EAD9">Western styles, made to be worn every day.</h2>
+<p style="margin: 0; color: #B8AA94; font-size: 17px; line-height: 1.7">[Brand story: who JK is, where the pieces come from, and what makes them different.]</p>
+<button class="jk-btn" onClick="{{ openAll }}" style="appearance: none; border: 0; background: #D8B67A; color: #15110E; font: inherit; font-size: 15px; font-weight: 700; padding: 16px 28px; min-height: 52px; border-radius: 999px; cursor: pointer">Browse all pieces</button>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(216, 182, 122, 0.18); padding: 40px clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; color: #B8AA94; font-size: 14px">
+<span style="font-family: 'Bodoni Moda', serif; font-size: 20px; color: #F3EAD9">JK Western Imitation Jewelleries</span>
+<span>[Phone] · [Instagram] · [Address]</span>
+<span>© 2026 JK Western</span>
+</footer>
+</div>
+
+<div ref="{{ setColEl }}" style="position: absolute; inset: 0; overflow-y: auto; transform-origin: {{ origin }}; transform: {{ col.t }}; opacity: {{ col.o }}; visibility: {{ col.v }}; transition: {{ col.tr }}">
+<div style="height: 72px"></div>
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 40px clamp(20px, 5vw, 80px) 96px; display: flex; flex-direction: column; gap: 28px">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: #B8AA94; letter-spacing: 0.06em">
+<button class="jk-link" onClick="{{ navHome }}" style="appearance: none; background: none; border: 0; padding: 8px 4px; color: #B8AA94; font: inherit; cursor: pointer">Home</button>
+<span aria-hidden="true">/</span>
+<span style="color: #F3EAD9; padding: 8px 4px">{{ catTitle }}</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(44px, 5.5vw, 76px); line-height: 1">{{ catTitle }}</h1>
+<p style="margin: 0; color: #B8AA94; font-size: 15px">{{ countLabel }}</p>
+</div>
+<div role="group" aria-label="Filter by style" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ pills }}" as="f" hint-placeholder-count="5">
+<button onClick="{{ f.pick }}" aria-pressed="{{ f.selected }}" style="appearance: none; font: inherit; font-size: 14px; font-weight: 600; padding: 10px 18px; min-height: 44px; border-radius: 999px; cursor: pointer; background: {{ f.bg }}; color: {{ f.fg }}; border: 1px solid {{ f.border }}">{{ f.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px">
+<sc-for list="{{ listed }}" as="p" hint-placeholder-count="6">
+<button class="jk-card" onClick="{{ p.open }}" style="appearance: none; background: #1F1915; border: 1px solid rgba(216, 182, 122, 0.18); border-radius: 6px; padding: 0; margin: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; width: 100%">
+<div style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #1A1512">
+<div class="jk-zoom" style="width: 100%; height: 100%; overflow: hidden">
+<img src="{{ p.src }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block; object-position: {{ p.pos }}; transform-origin: {{ p.pos }}; transform: scale({{ p.s }})">
+</div>
+</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #B8AA94">{{ p.catUpper }}</span>
+<span style="font-family: 'Bodoni Moda', serif; font-size: 21px; font-weight: 500">{{ p.name }}</span>
+<span style="font-size: 15px; font-weight: 600; color: #D8B67A">[PRICE]</span>
+</div>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div ref="{{ setProdEl }}" style="position: absolute; inset: 0; overflow-y: auto; transform-origin: {{ origin }}; transform: {{ prod.t }}; opacity: {{ prod.o }}; visibility: {{ prod.v }}; transition: {{ prod.tr }}">
+<div style="height: 72px"></div>
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 32px clamp(20px, 5vw, 80px) 96px; display: flex; flex-direction: column; gap: 32px">
+<button class="jk-link" onClick="{{ back }}" style="appearance: none; background: none; border: 0; padding: 10px 0; color: #B8AA94; font: inherit; font-size: 14px; letter-spacing: 0.06em; cursor: pointer; display: flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+{{ backLabel }}
+</button>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 460px; min-width: 0; aspect-ratio: 1 / 1; max-height: 620px; background: #1A1512; border: 1px solid rgba(216, 182, 122, 0.18); border-radius: 6px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden">
+<img src="{{ product.src }}" alt="{{ product.name }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; object-position: {{ product.pos }}; transform-origin: {{ product.pos }}; transform: scale({{ product.s }}); filter: {{ toneFilter }}; transition: filter 0.6s ease">
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.26em; color: #D8B67A">{{ product.catUpper }}</span>
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(38px, 4vw, 56px); line-height: 1.05">{{ product.name }}</h1>
+<span style="font-size: 24px; font-weight: 600; color: #D8B67A">[PRICE]</span>
+<p style="margin: 0; color: #B8AA94; font-size: 16px; line-height: 1.7">[Short description: material, length or size, closure and care.]</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600">Finish: <span style="color: #B8AA94; font-weight: 500">{{ toneLabel }}</span></span>
+<div role="group" aria-label="Choose finish" style="display: flex; gap: 14px">
+<sc-for list="{{ tones }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.pick }}" aria-label="{{ t.label }}" aria-pressed="{{ t.selected }}" style="appearance: none; width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: {{ t.swatch }}; box-shadow: {{ t.ring }}"></button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<button class="jk-btn" onClick="{{ addToBag }}" style="appearance: none; border: 0; background: #D8B67A; color: #15110E; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; padding: 16px 32px; min-height: 52px; border-radius: 999px; cursor: pointer; flex: 1 1 180px">{{ addLabel }}</button>
+<a class="jk-ghost" href="#" style="text-decoration: none; border: 1px solid rgba(216, 182, 122, 0.4); color: #F3EAD9; font-size: 15px; font-weight: 600; padding: 16px 28px; min-height: 52px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1 1 180px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
+Order on WhatsApp</a>
+</div>
+<dl style="margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px; font-size: 14px; border-top: 1px solid rgba(216, 182, 122, 0.18); padding-top: 20px">
+<dt style="color: #B8AA94">Style</dt><dd style="margin: 0">{{ product.catLabel }}</dd>
+<dt style="color: #B8AA94">Finish</dt><dd style="margin: 0">{{ toneLabel }}</dd>
+<dt style="color: #B8AA94">Product code</dt><dd style="margin: 0">{{ product.code }}</dd>
+</dl>
+</div>
+</div>
+<h2 style="margin: 40px 0 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 36px">You may also like</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px">
+<sc-for list="{{ related }}" as="p" hint-placeholder-count="3">
+<button class="jk-card" onClick="{{ p.open }}" style="appearance: none; background: #1F1915; border: 1px solid rgba(216, 182, 122, 0.18); border-radius: 6px; padding: 0; margin: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; width: 100%">
+<div style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #1A1512">
+<div class="jk-zoom" style="width: 100%; height: 100%; overflow: hidden">
+<img src="{{ p.src }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block; object-position: {{ p.pos }}; transform-origin: {{ p.pos }}; transform: scale({{ p.s }})">
+</div>
+</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #B8AA94">{{ p.catUpper }}</span>
+<span style="font-family: 'Bodoni Moda', serif; font-size: 21px; font-weight: 500">{{ p.name }}</span>
+<span style="font-size: 15px; font-weight: 600; color: #D8B67A">[PRICE]</span>
+</div>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="jk-intro" aria-hidden="true" style="position: absolute; inset: 0; z-index: 50; background: #15110E; display: flex; align-items: center; justify-content: center; pointer-events: none">
+<div class="jk-intro-mark" style="display: flex; flex-direction: column; align-items: center; gap: 18px">
+<span style="font-family: 'Bodoni Moda', serif; font-size: 120px; font-weight: 500; line-height: 1; color: #D8B67A">JK</span>
+<span style="font-size: 12px; letter-spacing: 0.4em; color: #B8AA94">WESTERN IMITATION JEWELLERIES</span>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'home', prev: 'home', cat: 'all', productId: 'n1', tone: 'gold', origin: '50% 50%', bag: 0, addedId: null };
+  }
+
+  products() {
+    const A = '/_blob/ad2783de3ebb420325d7a977cf1d3032';
+    const B = '/_blob/c556caebf66bf782aac41a6ebe45c992';
+    return [
+      { id: 'n1', kind: 'necklace', name: 'Aurelia Fine Chain', src: B, pos: '24% 22%', s: 2.2, isNew: true },
+      { id: 'n2', kind: 'necklace', name: 'Celeste Layered Chains', src: A, pos: '45% 70%', s: 1.6 },
+      { id: 'n3', kind: 'necklace', name: 'Noor Herringbone Chain', src: A, pos: '60% 26%', s: 1.8 },
+      { id: 'e1', kind: 'earrings', name: 'Lumi Bow Studs', src: B, pos: '14% 66%', s: 2.8, isNew: true },
+      { id: 'e2', kind: 'earrings', name: 'Stella Chunky Hoops', src: A, pos: '78% 48%', s: 1.7 },
+      { id: 'e3', kind: 'earrings', name: 'Mira Gold Huggies', src: A, pos: '82% 92%', s: 2.2 },
+      { id: 'b1', kind: 'bangle', name: 'Siena Crystal Stack', src: B, pos: '70% 45%', s: 1.3, isNew: true },
+      { id: 'b2', kind: 'bangle', name: 'Vera Twist Bangles', src: B, pos: '60% 62%', s: 2.0 },
+      { id: 'b3', kind: 'bangle', name: 'Ivy Filigree Bangle', src: B, pos: '78% 28%', s: 2.2 },
+      { id: 'r1', kind: 'ring', name: 'Solene Cocktail Rings', src: B, pos: '31% 47%', s: 3.0, isNew: true },
+      { id: 'r2', kind: 'ring', name: 'Aria Sculpted Ring', src: A, pos: '40% 18%', s: 2.2 },
+      { id: 'r3', kind: 'ring', name: 'Luna Swirl Ring', src: B, pos: '28% 62%', s: 3.0 }
+    ];
+  }
+
+  originFrom(e) {
+    try {
+      const t = e && e.currentTarget;
+      if (!t || !this.rootEl) return null;
+      const r = t.getBoundingClientRect();
+      const R = this.rootEl.getBoundingClientRect();
+      return Math.round(r.left + r.width / 2 - R.left) + 'px ' + Math.round(r.top + r.height / 2 - R.top) + 'px';
+    } catch (err) {
+      return null;
+    }
+  }
+
+  go(view, extra, e) {
+    const L = { home: 0, collection: 1, product: 2 };
+    const cur = this.state.view;
+    const forward = L[view] > L[cur];
+    const next = Object.assign({ view: view, prev: cur }, extra || {});
+    if (forward) {
+      const o = this.originFrom(e);
+      if (o) next.origin = o;
+    }
+    this.setState(next);
+    if (forward || view === cur) {
+      const el = view === 'collection' ? this.colEl : view === 'product' ? this.prodEl : null;
+      if (el) el.scrollTop = 0;
+    }
+  }
+
+  screen(name) {
+    const L = { home: 0, collection: 1, product: 2 };
+    const d = L[name] - L[this.state.view];
+    const ease = 'transform 0.95s cubic-bezier(0.7, 0, 0.2, 1)';
+    if (d === 0) return { t: 'scale(1)', o: 1, v: 'visible', tr: ease + ', opacity 0.55s ease 0.2s, visibility 0s linear 0s' };
+    return { t: d < 0 ? 'scale(2.6)' : 'scale(0.35)', o: 0, v: 'hidden', tr: ease + ', opacity 0.45s ease, visibility 0s linear 0.95s' };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const CATS = [
+      { key: 'necklace', label: 'Necklaces', src: '/_blob/ad2783de3ebb420325d7a977cf1d3032', pos: '45% 62%', s: 1.2 },
+      { key: 'earrings', label: 'Earrings', src: '/_blob/ad2783de3ebb420325d7a977cf1d3032', pos: '78% 48%', s: 1.7 },
+      { key: 'bangle', label: 'Bangles', src: '/_blob/c556caebf66bf782aac41a6ebe45c992', pos: '70% 45%', s: 1.25 },
+      { key: 'ring', label: 'Rings', src: '/_blob/c556caebf66bf782aac41a6ebe45c992', pos: '31% 47%', s: 2.6 }
+    ];
+    const catLabel = (k) => (CATS.find((c) => c.key === k) || { label: '' }).label;
+    const all = this.products().map((p) => Object.assign({}, p, {
+      catLabel: catLabel(p.kind),
+      catUpper: catLabel(p.kind).toUpperCase(),
+      code: 'JK-' + p.id.toUpperCase(),
+      open: (e) => this.go('product', { productId: p.id }, e)
+    }));
+    const product = all.find((p) => p.id === s.productId) || all[0];
+    const listed = s.cat === 'all' ? all : all.filter((p) => p.kind === s.cat);
+    const sameKind = all.filter((p) => p.kind === product.kind && p.id !== product.id);
+    const other = all.find((p) => p.kind !== product.kind && p.isNew);
+    const related = other ? sameKind.concat([other]) : sameKind;
+
+    const pillDefs = [{ key: 'all', label: 'All' }].concat(CATS.map((c) => ({ key: c.key, label: c.label })));
+    const pills = pillDefs.map((f) => {
+      const on = s.cat === f.key;
+      return {
+        label: f.label,
+        selected: on ? 'true' : 'false',
+        bg: on ? '#D8B67A' : 'transparent',
+        fg: on ? '#15110E' : '#F3EAD9',
+        border: on ? '#D8B67A' : 'rgba(216, 182, 122, 0.35)',
+        pick: () => this.setState({ cat: f.key })
+      };
+    });
+
+    const TONES = [
+      { key: 'gold', label: 'Gold tone', swatch: 'linear-gradient(135deg, #F6E3B4, #C9A05A 55%, #8A6A30)' },
+      { key: 'rose', label: 'Rose gold tone', swatch: 'linear-gradient(135deg, #F7D3C4, #C98B78 55%, #8E5646)' },
+      { key: 'silver', label: 'Silver tone', swatch: 'linear-gradient(135deg, #F4F4F2, #B9BBC0 55%, #7A7D85)' }
+    ];
+    const tones = TONES.map((t) => ({
+      label: t.label,
+      swatch: t.swatch,
+      selected: s.tone === t.key ? 'true' : 'false',
+      ring: s.tone === t.key ? '0 0 0 3px #15110E, 0 0 0 5px #D8B67A' : '0 0 0 1px rgba(243, 234, 217, 0.25)',
+      pick: () => this.setState({ tone: t.key })
+    }));
+    const toneLabel = (TONES.find((t) => t.key === s.tone) || TONES[0]).label;
+
+    return {
+      setRoot: (el) => { this.rootEl = el; },
+      setHomeEl: (el) => { this.homeEl = el; },
+      setColEl: (el) => { this.colEl = el; },
+      setProdEl: (el) => { this.prodEl = el; },
+      origin: s.origin,
+      home: this.screen('home'),
+      col: this.screen('collection'),
+      prod: this.screen('product'),
+      bag: s.bag,
+      navHome: () => this.go('home', {}),
+      navCollections: (e) => this.go('collection', { cat: 'all' }, e),
+      openAll: (e) => this.go('collection', { cat: 'all' }, e),
+      cats: CATS.map((c) => ({
+        key: c.key,
+        label: c.label,
+        src: c.src,
+        pos: c.pos,
+        s: c.s,
+        count: all.filter((p) => p.kind === c.key).length + ' pieces',
+        open: (e) => this.go('collection', { cat: c.key }, e)
+      })),
+      newArrivals: all.filter((p) => p.isNew),
+      catTitle: s.cat === 'all' ? 'All jewellery' : catLabel(s.cat),
+      countLabel: listed.length + ' pieces',
+      pills: pills,
+      listed: listed,
+      product: product,
+      related: related,
+      tones: tones,
+      tone: s.tone,
+      toneLabel: toneLabel,
+      toneFilter: s.tone === 'rose' ? 'sepia(0.25) saturate(0.85) hue-rotate(-22deg)' : s.tone === 'silver' ? 'grayscale(1) brightness(1.08) contrast(1.05)' : 'none',
+      back: () => this.go(s.prev === 'product' ? 'collection' : s.prev, {}),
+      backLabel: s.prev === 'home' ? 'Back to home' : 'Back to collection',
+      addLabel: s.addedId === product.id ? 'Added to bag' : 'Add to bag',
+      addToBag: () => {
+        this.setState({ bag: s.bag + 1, addedId: product.id });
+        clearTimeout(this.addTimer);
+        this.addTimer = setTimeout(() => this.setState({ addedId: null }), 1600);
+      }
+    };
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this.addTimer);
+  }
+}
+</script>
+</body>
+</html>
