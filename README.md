@@ -106,3 +106,20 @@ to them, and feedback when you press something.
   their screen instead of the window, and wait until the splash has opened or the zoom
   into the screen has mostly landed.
 - With `prefers-reduced-motion`, there is no splash and content just fades in.
+
+## Trying it on a phone (ngrok)
+`npm run dev` prints the address it is using (usually `http://localhost:5173`; if that port is
+busy it uses the next one, for example 5174). Point ngrok at **that** number:
+
+```bash
+ngrok http 5174
+```
+
+`vite.config.ts` lets the dev server answer requests that arrive through an ngrok address
+(`allowedHosts`), which Vite refuses by default. That setting only affects the dev server.
+
+Animations play the same through ngrok as anywhere else. The one thing that turns them off is
+the phone's own "reduce motion" setting (on an iPhone: Settings, Accessibility, Motion, Reduce
+Motion), which this site respects. To see everything on such a phone anyway, add `?motion` to the
+link, for example `https://your-name.ngrok-free.app/?motion`. That switches the animations on for
+that browser tab only; visitors who just open the plain link keep their own setting.

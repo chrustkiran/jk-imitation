@@ -43,9 +43,11 @@
     <div id="boot" aria-hidden="true"><span></span></div>
     <script>
       // Visitors who asked for less motion never see the splash, so they skip the boot screen too.
+      // (Unless the address has ?motion, which switches the animations on: see usePrefersReducedMotion.ts.)
       (function () {
         try {
-          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var forced = /[?&]motion\b/.test(location.search) || sessionStorage.getItem('jk-motion') === '1';
+          if (!forced && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             document.getElementById('boot').remove();
           }
         } catch (e) {}
