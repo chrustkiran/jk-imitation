@@ -1,27 +1,30 @@
 import type { MouseEvent } from 'react';
-import { catLabel, type Product } from '../data/products';
-import { CropImage } from './CropImage';
+import { motion } from 'framer-motion';
+import type { Product } from '../data/products';
+import { photoUrl } from '../data/photos';
+import { formatPrice } from '../data/shop';
+import { tileProps, tileZoom } from '../motion';
+import { Photo } from './Photo';
 
 interface Props {
   product: Product;
   onOpen: (e: MouseEvent<HTMLElement>) => void;
+  /** Show the "New" flag on the photo. */
   showNew?: boolean;
 }
 
+/** A piece in a grid: its photo, then its name (and price once the shop adds one). No box around it. */
 export function ProductCard({ product: p, onOpen, showNew }: Props) {
   return (
-    <button type="button" className="card jk-card" onClick={onOpen}>
-      <div className="card-photo" style={{ aspectRatio: '1 / 1' }}>
-        {showNew && <span className="badge-new">NEW</span>}
-        <div className="jk-zoom">
-          <CropImage src={p.src} pos={p.pos} s={p.s} alt={p.name} />
-        </div>
-      </div>
-      <div className="card-body">
-        <span className="card-cat">{catLabel(p.kind).toUpperCase()}</span>
-        <span className="card-name">{p.name}</span>
-        <span className="card-price">[PRICE]</span>
-      </div>
-    </button>
+    <motion.button type="button" className="tile" onClick={onOpen} {...tileProps}>
+      <span className={p.cutout ? 'tile__photo tile__photo--cutout' : 'tile__photo'}>
+        {showNew && p.isNew && <span className="flag">New</span>}
+        <motion.span className="tile__zoom" variants={tileZoom}>
+          <Photo src={photoUrl(p.id) ?? ''} alt={p.name} focus={p.focus} cutout={p.cutout} />
+        </motion.span>
+      </span>
+      <span className="tile__name">{p.name}</span>
+      {p.price !== undefined && <span className="tile__price">{formatPrice(p.price)}</span>}
+    </motion.button>
   );
 }

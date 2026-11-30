@@ -1,58 +1,79 @@
-import { forwardRef } from 'react';
-import type { Go } from '../App';
-import { BagIcon } from './Icons';
+import { forwardRef, type MouseEvent, type ReactNode } from 'react';
+import { motion, type Variants } from 'framer-motion';
+import type { Go, GoSection, View } from '../App';
+import { SHOP, questionMessage } from '../data/shop';
+import { EASE_OUT } from '../motion';
+import { Brand } from './Brand';
+import { OrderButton } from './OrderButton';
 
 interface Props {
-  bag: number;
+  /** Which screen is showing, so the matching link can say "you are here". */
+  view: View;
   go: Go;
+  goSection: GoSection;
+  /** False while the splash screen is still covering the page. */
+  appear: boolean;
 }
 
-export const Header = forwardRef<HTMLElement, Props>(function Header({ bag, go }, ref) {
+/** A header link. The underline marks the page you are on, and draws in on hover for the others. */
+function NavLink({ current, onClick, children }: { current?: boolean; onClick: (e: MouseEvent<HTMLButtonElement>) => void; children: ReactNode }) {
+  const line: Variants = { rest: { scaleX: current ? 1 : 0 }, hover: { scaleX: 1 } };
   return (
-    <header ref={ref} className="header">
-      <button
-        type="button"
-        className="plain-btn"
-        onClick={() => go('/')}
-        aria-label="JK Western Imitation Jewelleries, home"
-        style={{ display: 'flex', alignItems: 'center', gap: 12 }}
-      >
-        <span
-          style={{
-            width: 44, height: 44, flex: 'none', borderRadius: '50%', border: '1px solid #D8B67A',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontFamily: "'Bodoni Moda', serif", fontSize: 18, fontWeight: 600, color: '#D8B67A',
-          }}
-        >
-          JK
-        </span>
-        <span style={{ display: 'flex', flexDirection: 'column', textAlign: 'left', lineHeight: 1.2 }}>
-          <span style={{ fontFamily: "'Bodoni Moda', serif", fontSize: 18, fontWeight: 600, letterSpacing: '0.04em' }}>JK Western</span>
-          <span style={{ fontSize: 10, letterSpacing: '0.26em', color: '#CDB78D' }}>IMITATION JEWELLERIES</span>
-        </span>
-      </button>
+    <motion.button
+      type="button"
+      className="nav__link"
+      aria-current={current ? 'page' : undefined}
+      onClick={onClick}
+      initial="rest"
+      animate="rest"
+      whileHover="hover"
+      whileTap={{ scale: 0.97 }}
+    >
+      {children}
+      <motion.span className="nav__line" aria-hidden="true" variants={line} transition={{ duration: 0.25, ease: EASE_OUT }} />
+    </motion.button>
+  );
+}
 
-      <nav aria-label="Main" style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
-        <button type="button" className="plain-btn nav-link jk-link" onClick={() => go('/')}>
-          Home
-        </button>
-        <button type="button" className="plain-btn nav-link jk-link" onClick={(e) => go('/collection/all', e)}>
-          Collections
-        </button>
-        <button
-          type="button"
-          className="jk-ghost"
-          aria-label={`Bag, ${bag} ${bag === 1 ? 'item' : 'items'}`}
-          style={{
-            appearance: 'none', background: 'none', border: '1px solid rgba(216, 182, 122, 0.35)', borderRadius: 999,
-            color: '#F2DFB4', font: 'inherit', fontSize: 14, fontWeight: 600, padding: '10px 16px', minHeight: 44,
-            display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', transition: 'border-color .25s, color .25s',
-          }}
-        >
-          <BagIcon />
-          <span aria-live="polite">{bag}</span>
-        </button>
-      </nav>
-    </header>
+export const Header = forwardRef<HTMLElement, Props>(function Header({ view, go, goSection, appear }, ref) {
+  return (
+    <motion.header
+      ref={ref}
+      className="header"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: appear ? 1 : 0 }}
+      transition={{ duration: 0.5, delay: appear ? 0.15 : 0 }}
+    >
+      <div className="header__inner">
+        <motion.button type="button" className="brand" onClick={() => go('/')} aria-label={`${SHOP.name}, home`} whileTap={{ scale: 0.98 }}>
+          <Brand />
+        </motion.button>
+
+        {/* On a wide screen the links start exactly where the page's wide column starts (the
+            60% side), so the header lines up with the photos and text below it. */}
+        <div className="header__right">
+          <nav aria-label="Main" className="nav">
+            <NavLink current={view === 'home'} onClick={() => go('/')}>
+              Home
+            </NavLink>
+            <NavLink current={view !== 'home'} onClick={(e) => go('/collection/all', e)}>
+              Shop
+            </NavLink>
+            <NavLink onClick={(e) => goSection('how', e)}>How to order</NavLink>
+            <NavLink onClick={(e) => goSection('contact', e)}>Contact</NavLink>
+          </nav>
+
+          <OrderButton
+            message={questionMessage}
+            size="small"
+            label={
+              <>
+                Chat<span className="long"> on WhatsApp</span>
+              </>
+            }
+          />
+        </div>
+      </div>
+    </motion.header>
   );
 });

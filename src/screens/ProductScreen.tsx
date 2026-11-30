@@ -1,140 +1,124 @@
-import { memo, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { memo, useState } from 'react';
+import { motion } from 'framer-motion';
 import type { Go, View } from '../App';
-import { TONES, WHATSAPP_URL, catLabel, getProduct, productCode, relatedTo, type ToneKey } from '../data/products';
-import { ArrowLeft, ChatIcon } from '../components/Icons';
-import { CropImage } from '../components/CropImage';
+import { FINISHES, getProduct, productCode, relatedTo, type CategoryKey, type Finish } from '../data/products';
+import { photoUrl } from '../data/photos';
+import { HELP_LINE, formatPrice, orderMessage } from '../data/shop';
+import { ChevronLeft } from '../components/Icons';
+import { OrderButton } from '../components/OrderButton';
+import { Photo } from '../components/Photo';
 import { ProductCard } from '../components/ProductCard';
+import { Reveal } from '../components/Reveal';
+import { EASE_OUT, SPRING } from '../motion';
 
 interface Props {
   productId: string;
   prev: View;
   go: Go;
   back: () => void;
-  onAdd: () => void;
 }
 
-export const ProductScreen = memo(function ProductScreen({ productId, prev, go, back, onAdd }: Props) {
+const SINGLE: Record<CategoryKey, string> = { necklace: 'Necklace', earrings: 'Earrings', bangle: 'Bangle', ring: 'Ring' };
+
+export const ProductScreen = memo(function ProductScreen({ productId, prev, go, back }: Props) {
   const product = getProduct(productId);
   const related = relatedTo(product);
-  const [tone, setTone] = useState<ToneKey>('gold');
-  const [addedId, setAddedId] = useState<string | null>(null);
-  const timer = useRef<number>();
-  const activeTone = TONES.find((t) => t.key === tone) ?? TONES[0];
-
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const addToBag = () => {
-    onAdd();
-    setAddedId(product.id);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setAddedId(null), 1600);
-  };
-
-  const onWhatsApp = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (WHATSAPP_URL === '#') e.preventDefault(); // placeholder until the real link is added
-  };
+  const [finish, setFinish] = useState<Finish>('Gold tone');
+  const code = productCode(product);
+  const message = orderMessage(product.name, code, finish);
 
   return (
     <>
       <div className="header-spacer" />
-      <div className="section" style={{ paddingTop: 32, paddingBottom: 96, display: 'flex', flexDirection: 'column', gap: 32 }}>
-        <button
-          type="button"
-          className="plain-btn jk-link"
-          onClick={back}
-          style={{
-            padding: '10px 0', color: '#CDB78D', fontSize: 14, letterSpacing: '0.06em', display: 'flex',
-            alignItems: 'center', gap: 8, alignSelf: 'flex-start', minHeight: 44,
-          }}
-        >
-          <ArrowLeft />
-          {prev === 'home' ? 'Back to home' : 'Back to collection'}
-        </button>
+      {/* Keyed by piece, so switching to another one replays its entrance. */}
+      <div key={product.id} className="container page product">
+        <nav aria-label="Breadcrumb">
+          <button type="button" className="crumb" onClick={back}>
+            <ChevronLeft />
+            {prev === 'home' ? 'Back to home' : 'Back to the shop'}
+          </button>
+        </nav>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 48, alignItems: 'flex-start' }}>
-          <div
-            style={{
-              flex: '1 1 460px', minWidth: 0, aspectRatio: '1 / 1', maxHeight: 620, background: '#1A1512',
-              border: '1px solid rgba(216, 182, 122, 0.18)', borderRadius: 6, position: 'relative', overflow: 'hidden',
-            }}
-          >
-            <CropImage
-              key={product.id}
-              src={product.src}
-              pos={product.pos}
-              s={product.s}
-              alt={product.name}
-              eager
-              style={{ position: 'absolute', inset: 0, filter: activeTone.filter, transition: 'filter 0.6s ease' }}
-            />
-          </div>
+        <div className="split split--flip product__grid">
+          <Reveal className={product.cutout ? 'product__photo product__photo--cutout' : 'product__photo'}>
+            <Photo src={photoUrl(product.id) ?? ''} alt={product.name} focus={product.focus} cutout={product.cutout} eager />
+          </Reveal>
 
-          <div style={{ flex: '1 1 360px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 22 }}>
-            <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.26em', color: '#D8B67A' }}>{catLabel(product.kind).toUpperCase()}</span>
-            <h1 style={{ margin: 0, fontFamily: 'var(--serif)', fontWeight: 500, fontSize: 'clamp(38px, 4vw, 56px)', lineHeight: 1.05 }}>{product.name}</h1>
-            <span style={{ fontSize: 24, fontWeight: 600, color: '#D8B67A' }}>[PRICE]</span>
-            <p style={{ margin: 0, color: '#CDB78D', fontSize: 16, lineHeight: 1.7 }}>
-              [Short description: material, length or size, closure and care.]
+          <Reveal className="product__info" delay={0.08}>
+            <h1>{product.name}</h1>
+            <p className={product.price === undefined ? 'product__price product__price--ask' : 'product__price'}>
+              {product.price === undefined ? 'Message us for the price' : formatPrice(product.price)}
+            </p>
+            <p className="product__about">
+              {product.about} {HELP_LINE[product.kind]}
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <span style={{ fontSize: 14, fontWeight: 600 }}>
-                Finish: <span style={{ color: '#CDB78D', fontWeight: 500 }}>{activeTone.label}</span>
-              </span>
-              <div role="group" aria-label="Choose finish" style={{ display: 'flex', gap: 14 }}>
-                {TONES.map((t) => {
-                  const on = t.key === tone;
+            <fieldset className="finish">
+              <legend>Which finish would you like?</legend>
+              <div className="finish__row">
+                {FINISHES.map((f) => {
+                  const on = f === finish;
                   return (
-                    <button
-                      key={t.key}
+                    <motion.button
+                      key={f}
                       type="button"
-                      aria-label={t.label}
+                      className="chip"
                       aria-pressed={on}
-                      onClick={() => setTone(t.key)}
-                      style={{
-                        appearance: 'none', width: 44, height: 44, borderRadius: '50%', border: 0, padding: 0, cursor: 'pointer',
-                        background: t.swatch,
-                        boxShadow: on ? '0 0 0 3px #15110E, 0 0 0 5px #D8B67A' : '0 0 0 1px rgba(243, 234, 217, 0.25)',
-                        transition: 'box-shadow .3s',
+                      onClick={() => setFinish(f)}
+                      initial={false}
+                      animate={{
+                        backgroundColor: on ? 'var(--ink)' : '#FFFFFF',
+                        color: on ? '#FFFFFF' : 'var(--ink)',
+                        borderColor: on ? 'var(--ink)' : 'var(--line-strong)',
                       }}
-                    />
+                      whileTap={{ scale: 0.97 }}
+                      transition={{ default: { duration: 0.2, ease: EASE_OUT }, scale: SPRING }}
+                    >
+                      {f}
+                    </motion.button>
                   );
                 })}
               </div>
+              <p className="small">Tell us your pick and we'll check it's in stock.</p>
+            </fieldset>
+
+            <div className="order">
+              <OrderButton message={message} block />
+              <p className="hint">This opens WhatsApp with your message already written. You just press send.</p>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, paddingTop: 6 }}>
-              <button type="button" className="btn-gold jk-btn" onClick={addToBag} style={{ padding: '16px 32px', flex: '1 1 180px' }}>
-                <span aria-live="polite">{addedId === product.id ? 'Added to bag' : 'Add to bag'}</span>
-              </button>
-              <a className="btn-ghost jk-ghost" href={WHATSAPP_URL} onClick={onWhatsApp} style={{ letterSpacing: 0, flex: '1 1 180px' }}>
-                <ChatIcon />
-                Order on WhatsApp
-              </a>
-            </div>
-
-            <dl
-              style={{
-                margin: '8px 0 0', display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '12px 24px', fontSize: 14,
-                borderTop: '1px solid rgba(216, 182, 122, 0.18)', paddingTop: 20,
-              }}
-            >
-              <dt style={{ color: '#CDB78D' }}>Style</dt>
-              <dd style={{ margin: 0 }}>{catLabel(product.kind)}</dd>
-              <dt style={{ color: '#CDB78D' }}>Finish</dt>
-              <dd style={{ margin: 0 }}>{activeTone.label}</dd>
-              <dt style={{ color: '#CDB78D' }}>Product code</dt>
-              <dd style={{ margin: 0 }}>{productCode(product)}</dd>
+            <dl className="specs">
+              <div>
+                <dt>Item code</dt>
+                <dd>
+                  {code}
+                  <span>Tell us this code when you order.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Type</dt>
+                <dd>{SINGLE[product.kind]}</dd>
+              </div>
             </dl>
-          </div>
+          </Reveal>
         </div>
 
-        <h2 style={{ margin: '40px 0 0', fontFamily: 'var(--serif)', fontWeight: 500, fontSize: 36 }}>You may also like</h2>
-        <div className="grid grid-products" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))' }}>
-          {related.map((p) => (
-            <ProductCard key={p.id} product={p} onOpen={(e) => go(`/product/${p.id}`, e)} />
-          ))}
-        </div>
+        <section className="related" aria-labelledby="more-pieces">
+          <h2 id="more-pieces">More you might like</h2>
+          <div className="grid-products">
+            {related.map((p) => (
+              <Reveal key={p.id} stagger>
+                <ProductCard product={p} showNew onOpen={(e) => go(`/product/${p.id}`, e)} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* On phones the order button stays in reach while you look at the photo and details. */}
+      <div className="order-bar">
+        <span className="order-bar__name">{product.name}</span>
+        <OrderButton message={message} size="small" />
       </div>
     </>
   );

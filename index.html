@@ -3,15 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#15110E" />
-    <title>JK Western Imitation Jewelleries</title>
-    <meta name="description" content="Western-style imitation jewellery: necklaces, earrings, bangles and rings." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>JK Western | Imitation jewellery: necklaces, earrings, bangles and rings</title>
+    <meta name="description" content="Western-style imitation jewellery. Browse necklaces, earrings, bangles and rings, then order in a few taps on WhatsApp." />
+    <meta property="og:title" content="JK Western | Imitation jewellery" />
+    <meta property="og:description" content="Western-style necklaces, earrings, bangles and rings. Choose what you like, then order on WhatsApp." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/hero-necklace.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      /* The boot screen: shows at once, before any code has loaded, so visitors never see a blank
+         page. The splash screen in the app takes over from it on the same soft pink backdrop. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(90% 80% at 50% 50%, #fceeec 0%, #f6dad7 58%, #ebc6c3 100%);
+      }
+      #boot span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #b8924a;
+        box-shadow: 0 0 18px 5px rgba(184, 146, 74, 0.35);
+        animation: boot-glow 1.1s ease-in-out infinite alternate;
+      }
+      @keyframes boot-glow {
+        from { opacity: 0.4; transform: scale(0.85); }
+        to { opacity: 1; transform: scale(1.1); }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot" aria-hidden="true"><span></span></div>
+    <script>
+      // Visitors who asked for less motion never see the splash, so they skip the boot screen too.
+      (function () {
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.getElementById('boot').remove();
+          }
+        } catch (e) {}
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,16 +1,13 @@
-/**
- * All shop content lives here so it is easy to edit.
- *
- * Photos are served from /public/images. Several products share a photo:
- * `pos` (object-position + transform-origin) and `s` (scale) pick a different
- * close-up of the same photo for each card.
- */
+import { photoUrl } from './photos';
 
-export const PHOTOS = {
-  goldChains: '/images/gold-chains.jpg',
-  crystalBangles: '/images/crystal-bangles.jpg',
-  heroNecklace: '/images/hero-necklace.png',
-} as const;
+/**
+ * The pieces in the shop. Everything about what is for sale lives here.
+ * (The shop's own details, like the WhatsApp number, live in shop.ts.)
+ *
+ * Each piece's photo is the file named after its id in src/assets/products/ (see photos.ts).
+ * The photos there now are free stand-ins (see src/assets/CREDITS.md): replace them with your
+ * own, and rename and re-describe the pieces to match.
+ */
 
 export type CategoryKey = 'necklace' | 'earrings' | 'bangle' | 'ring';
 
@@ -19,56 +16,53 @@ export interface Category {
   /** URL slug used in /collection/:category */
   slug: string;
   label: string;
-  src: string;
-  pos: string;
-  s: number;
+  /** The piece whose photo stands for this category on the home page. */
+  cover: string;
 }
 
 export interface Product {
   id: string;
   kind: CategoryKey;
   name: string;
-  src: string;
-  pos: string;
-  s: number;
+  /** One plain sentence about what the piece looks like. */
+  about: string;
   isNew?: boolean;
+  /** Price in the shop currency. Leave it out and the piece shows "Message us for the price". */
+  price?: number;
+  /** Where to centre the photo when it is cropped to a square, e.g. '50% 30%'. */
+  focus?: string;
+  /** A photo with a transparent background: shown whole, on a soft pink backdrop. */
+  cutout?: boolean;
 }
 
 export const CATEGORIES: Category[] = [
-  { key: 'necklace', slug: 'necklaces', label: 'Necklaces', src: PHOTOS.goldChains, pos: '45% 62%', s: 1.2 },
-  { key: 'earrings', slug: 'earrings', label: 'Earrings', src: PHOTOS.goldChains, pos: '78% 48%', s: 1.7 },
-  { key: 'bangle', slug: 'bangles', label: 'Bangles', src: PHOTOS.crystalBangles, pos: '70% 45%', s: 1.25 },
-  { key: 'ring', slug: 'rings', label: 'Rings', src: PHOTOS.crystalBangles, pos: '31% 47%', s: 2.6 },
+  { key: 'necklace', slug: 'necklaces', label: 'Necklaces', cover: 'n2' },
+  { key: 'earrings', slug: 'earrings', label: 'Earrings', cover: 'e3' },
+  { key: 'bangle', slug: 'bangles', label: 'Bangles', cover: 'b1' },
+  { key: 'ring', slug: 'rings', label: 'Rings', cover: 'r1' },
 ];
 
-const A = PHOTOS.goldChains;
-const B = PHOTOS.crystalBangles;
-
-export const PRODUCTS: Product[] = [
-  { id: 'n1', kind: 'necklace', name: 'Aurelia Fine Chain', src: B, pos: '24% 22%', s: 2.2, isNew: true },
-  { id: 'n2', kind: 'necklace', name: 'Celeste Layered Chains', src: A, pos: '45% 70%', s: 1.6 },
-  { id: 'n3', kind: 'necklace', name: 'Noor Herringbone Chain', src: A, pos: '60% 26%', s: 1.8 },
-  { id: 'e1', kind: 'earrings', name: 'Lumi Bow Studs', src: B, pos: '14% 66%', s: 2.8, isNew: true },
-  { id: 'e2', kind: 'earrings', name: 'Stella Chunky Hoops', src: A, pos: '78% 48%', s: 1.7 },
-  { id: 'e3', kind: 'earrings', name: 'Mira Gold Huggies', src: A, pos: '82% 92%', s: 2.2 },
-  { id: 'b1', kind: 'bangle', name: 'Siena Crystal Stack', src: B, pos: '70% 45%', s: 1.3, isNew: true },
-  { id: 'b2', kind: 'bangle', name: 'Vera Twist Bangles', src: B, pos: '60% 62%', s: 2.0 },
-  { id: 'b3', kind: 'bangle', name: 'Ivy Filigree Bangle', src: B, pos: '78% 28%', s: 2.2 },
-  { id: 'r1', kind: 'ring', name: 'Solene Cocktail Rings', src: B, pos: '31% 47%', s: 3.0, isNew: true },
-  { id: 'r2', kind: 'ring', name: 'Aria Sculpted Ring', src: A, pos: '40% 18%', s: 2.2 },
-  { id: 'r3', kind: 'ring', name: 'Luna Swirl Ring', src: B, pos: '28% 62%', s: 3.0 },
+const ALL: Product[] = [
+  { id: 'n1', kind: 'necklace', name: 'Twisted Crystal Necklace', about: 'A twisted gold-tone chain set with crystals, with a drop pendant.', isNew: true, cutout: true },
+  { id: 'n2', kind: 'necklace', name: 'Layered Chain Necklace', about: 'Fine gold-tone chains with small pendants, worn together.' },
+  { id: 'n3', kind: 'necklace', name: 'Herringbone Chain Necklace', about: 'A flat herringbone chain that sits close to the neck.', focus: '50% 40%' },
+  { id: 'e1', kind: 'earrings', name: 'Crystal Stud Earrings', about: 'Round studs set with sparkling crystals.', isNew: true },
+  { id: 'e2', kind: 'earrings', name: 'Chunky Hoop Earrings', about: 'Thick gold-tone hoops with a smooth finish.' },
+  { id: 'e3', kind: 'earrings', name: 'Gold Huggie Earrings', about: 'Small gold-tone hoops that sit close to the ear.' },
+  { id: 'b1', kind: 'bangle', name: 'Crystal Bangle', about: 'A rose gold-tone bangle set with crystals.', isNew: true },
+  { id: 'b2', kind: 'bangle', name: 'Twisted Gold Bangle', about: 'A slim gold-tone bangle with a twisted shape.' },
+  { id: 'b3', kind: 'bangle', name: 'Slim Gold Bangle', about: 'A slim, plain gold-tone bangle.' },
+  { id: 'r1', kind: 'ring', name: 'Pink Stone Cocktail Ring', about: 'A rose gold-tone ring with a pink stone.', isNew: true },
+  { id: 'r2', kind: 'ring', name: 'Gold Stone Ring', about: 'A gold-tone ring with a clear stone.' },
+  { id: 'r3', kind: 'ring', name: 'Stackable Rings', about: 'A set of slim rings you can wear together.' },
 ];
 
-export type ToneKey = 'gold' | 'rose' | 'silver';
+/** Only pieces that have a photo are shown. */
+export const PRODUCTS: Product[] = ALL.filter((p) => photoUrl(p.id));
 
-export const TONES: { key: ToneKey; label: string; swatch: string; filter: string }[] = [
-  { key: 'gold', label: 'Gold tone', swatch: 'linear-gradient(135deg, #F6E3B4, #C9A05A 55%, #8A6A30)', filter: 'none' },
-  { key: 'rose', label: 'Rose gold tone', swatch: 'linear-gradient(135deg, #F7D3C4, #C98B78 55%, #8E5646)', filter: 'sepia(0.25) saturate(0.85) hue-rotate(-22deg)' },
-  { key: 'silver', label: 'Silver tone', swatch: 'linear-gradient(135deg, #F4F4F2, #B9BBC0 55%, #7A7D85)', filter: 'grayscale(1) brightness(1.08) contrast(1.05)' },
-];
-
-/** Placeholder link: replace with the shop's WhatsApp link, e.g. https://wa.me/<number> */
-export const WHATSAPP_URL = '#';
+/** Customers pick a finish when they order. It goes into the WhatsApp message; we confirm stock in the chat. */
+export const FINISHES = ['Gold tone', 'Rose gold tone', 'Silver tone'] as const;
+export type Finish = (typeof FINISHES)[number];
 
 // ---- helpers -------------------------------------------------------------
 
