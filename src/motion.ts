@@ -63,3 +63,10 @@ export const tileZoom: Variants = {
   rest: { scale: 1, transition: { duration: 0.6, ease: EASE_OUT } },
   hover: { scale: 1.035, transition: { duration: 0.6, ease: EASE_OUT } },
 };
+
+/** Outlined button for the dark "window" band: fills white on hover. */
+export const ghostProps = interactive({
+  rest: { scale: 1, backgroundColor: 'rgba(255, 255, 255, 0)', color: '#FFFFFF' },
+  hover: { backgroundColor: '#FFFFFF', color: '#2F2727' },
+  tap: { scale: 0.98 },
+});

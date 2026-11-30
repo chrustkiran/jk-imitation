@@ -1,5 +1,5 @@
 import { forwardRef, type MouseEvent, type ReactNode } from 'react';
-import { motion, type Variants } from 'framer-motion';
+import { motion, type MotionValue, type Variants } from 'framer-motion';
 import type { Go, GoSection, View } from '../App';
 import { SHOP, questionMessage } from '../data/shop';
 import { EASE_OUT } from '../motion';
@@ -13,6 +13,8 @@ interface Props {
   goSection: GoSection;
   /** False while the splash screen is still covering the page. */
   appear: boolean;
+  /** How far down the current page you have scrolled, 0 to 1: drawn as a thin gold line under the header. */
+  progress: MotionValue<number>;
 }
 
 /** A header link. The underline marks the page you are on, and draws in on hover for the others. */
@@ -35,7 +37,7 @@ function NavLink({ current, onClick, children }: { current?: boolean; onClick: (
   );
 }
 
-export const Header = forwardRef<HTMLElement, Props>(function Header({ view, go, goSection, appear }, ref) {
+export const Header = forwardRef<HTMLElement, Props>(function Header({ view, go, goSection, appear, progress }, ref) {
   return (
     <motion.header
       ref={ref}
@@ -45,7 +47,7 @@ export const Header = forwardRef<HTMLElement, Props>(function Header({ view, go,
       transition={{ duration: 0.5, delay: appear ? 0.15 : 0 }}
     >
       <div className="header__inner">
-        <motion.button type="button" className="brand" onClick={() => go('/')} aria-label={`${SHOP.name}, home`} whileTap={{ scale: 0.98 }}>
+        <motion.button type="button" className="brand" onClick={(e) => go('/', e, { top: true })} aria-label={`${SHOP.name}, home`} whileTap={{ scale: 0.98 }}>
           <Brand />
         </motion.button>
 
@@ -53,7 +55,7 @@ export const Header = forwardRef<HTMLElement, Props>(function Header({ view, go,
             60% side), so the header lines up with the photos and text below it. */}
         <div className="header__right">
           <nav aria-label="Main" className="nav">
-            <NavLink current={view === 'home'} onClick={() => go('/')}>
+            <NavLink current={view === 'home'} onClick={(e) => go('/', e, { top: true })}>
               Home
             </NavLink>
             <NavLink current={view !== 'home'} onClick={(e) => go('/collection/all', e)}>
@@ -74,6 +76,7 @@ export const Header = forwardRef<HTMLElement, Props>(function Header({ view, go,
           />
         </div>
       </div>
+      <motion.span aria-hidden="true" className="header__progress" style={{ scaleX: progress }} />
     </motion.header>
   );
 });

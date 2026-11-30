@@ -5,6 +5,10 @@ import { SHOP, questionMessage } from '../data/shop';
 import { Brand } from './Brand';
 import { OrderButton } from './OrderButton';
 
+/**
+ * A small footer. The shop's name is part of its content (the logo, the line about help, and the
+ * copyright), not a banner of its own, and the links run along single lines.
+ */
 export function Footer({ go, goSection }: { go: Go; goSection: GoSection }) {
   const open = (path: string) => (e: MouseEvent<HTMLElement>) => go(path, e);
   // Only the details the shop has filled in (src/data/shop.ts) are shown.
@@ -20,13 +24,13 @@ export function Footer({ go, goSection }: { go: Go; goSection: GoSection }) {
       <div className="container split footer__grid">
         <div className="footer__about">
           <Brand tone="light" />
-          <p>Questions about a piece, or not sure what to pick? Message us and we'll help you choose.</p>
-          <OrderButton message={questionMessage} tone="light" label="Chat on WhatsApp" />
+          <p>Not sure what to pick? Message us and we'll help you choose.</p>
+          <OrderButton message={questionMessage} tone="light" size="small" label="Chat on WhatsApp" />
         </div>
 
-        {/* The two lists sit in the wide column, starting where the header's links start */}
+        {/* The links sit in the wide column, starting where the header's links start */}
         <div className="footer__links">
-          <div>
+          <div className="footer__row">
             <h2>Shop</h2>
             <ul className="footer__list">
               <li>
@@ -44,7 +48,7 @@ export function Footer({ go, goSection }: { go: Go; goSection: GoSection }) {
             </ul>
           </div>
 
-          <div>
+          <div className="footer__row">
             <h2>Help</h2>
             <ul className="footer__list">
               <li>

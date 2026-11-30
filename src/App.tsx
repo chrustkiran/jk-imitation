@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import { motion, type TargetAndTransition } from 'framer-motion';
+import { motion, useMotionValue, useSpring, type TargetAndTransition } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CATEGORIES, PRODUCTS } from './data/products';
 import { Header } from './components/Header';
@@ -19,6 +19,8 @@ export interface GoOptions {
   replace?: boolean;
   /** Keep the current scroll position (used by the filter buttons). */
   keepScroll?: boolean;
+  /** Arrive at the very top of the home page, not wherever it was left (the Home button and the logo). */
+  top?: boolean;
 }
 export type Go = (to: string, e?: MouseEvent<HTMLElement>, opts?: GoOptions) => void;
 /** Scroll the home page to a section ("how", "contact"), going there first if needed. */
@@ -86,12 +88,14 @@ interface ScreenProps {
   reduce: boolean;
   /** True while the splash screen covers the page: reveals wait. */
   hold: boolean;
+  /** Told how far down the page is scrolled, while this is the screen on show (drives the line under the header). */
+  onProgress: (el: HTMLElement) => void;
   domRef: RefObject<HTMLDivElement>;
   children: ReactNode;
 }
 
 /** One stacked, scrollable screen. Its zoom and fade are driven by Framer Motion. */
-function Screen({ name, current, origin, reduce, hold, domRef, children }: ScreenProps) {
+function Screen({ name, current, origin, reduce, hold, onProgress, domRef, children }: ScreenProps) {
   const active = name === current;
   const scope = useScreenState(domRef, active, reduce, hold);
 
@@ -117,6 +121,9 @@ function Screen({ name, current, origin, reduce, hold, domRef, children }: Scree
       style={{ transformOrigin: origin, visibility: !active && gone ? 'hidden' : 'visible' }}
       initial={false}
       animate={screenTarget(name, current, reduce)}
+      onScroll={(e) => {
+        if (active) onProgress(e.currentTarget);
+      }}
     >
       <ScreenContext.Provider value={scope}>
         <main>{children}</main>
@@ -160,6 +167,17 @@ export default function App() {
     if (!PLAY_SPLASH) document.getElementById('boot')?.remove();
   }, []);
 
+  // How far down the page on show is scrolled: a thin gold line under the header follows it.
+  const progressRaw = useMotionValue(0);
+  const progress = useSpring(progressRaw, { stiffness: 220, damping: 32, mass: 0.4 });
+  const reportProgress = useCallback(
+    (el: HTMLElement) => {
+      const max = el.scrollHeight - el.clientHeight;
+      progressRaw.set(max > 0 ? el.scrollTop / max : 0);
+    },
+    [progressRaw],
+  );
+
   const scrollHome = useCallback(
     (id: string, smooth: boolean) => {
       const home = homeRef.current;
@@ -202,6 +220,9 @@ export default function App() {
     if (view === 'home' && pendingSection.current) {
       scrollHome(pendingSection.current, false);
       pendingSection.current = null;
+    } else if (view === 'home' && (location.state as GoOptions | null)?.top) {
+      // The Home button means "start again": the page is put back at the top while it is still out of sight.
+      if (homeRef.current) homeRef.current.scrollTop = 0;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key]);
@@ -221,11 +242,18 @@ export default function App() {
 
   const go: Go = useCallback(
     (to, e, opts) => {
-      if (to === pathRef.current) return;
+      if (to === pathRef.current) {
+        // Already there: the Home button still takes you to the top, smoothly.
+        if (opts?.top && to === '/') homeRef.current?.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        return;
+      }
       pendingOrigin.current = originFrom(e);
-      navigate(to, { replace: opts?.replace, state: opts?.keepScroll ? { keepScroll: true } : null });
+      navigate(to, {
+        replace: opts?.replace,
+        state: opts?.keepScroll || opts?.top ? { keepScroll: opts.keepScroll, top: opts.top } : null,
+      });
     },
-    [navigate],
+    [navigate, reduce],
   );
 
   const goSection: GoSection = useCallback(
@@ -269,6 +297,13 @@ export default function App() {
 
   const screens = { home: homeRef, collection: colRef, product: prodRef };
 
+  // A different screen is now on show: the line shows how far down that one is.
+  useEffect(() => {
+    const el = screens[nav.view].current;
+    if (el) reportProgress(el);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nav.view]);
+
   return (
     <div ref={rootRef} className="root">
       <a
@@ -282,17 +317,17 @@ export default function App() {
         Skip to content
       </a>
 
-      <Header ref={headerRef} view={nav.view} go={go} goSection={goSection} appear={released} />
+      <Header ref={headerRef} view={nav.view} go={go} goSection={goSection} appear={released} progress={progress} />
 
-      <Screen name="home" current={nav.view} origin={nav.origin} reduce={reduce} hold={!released} domRef={homeRef}>
+      <Screen name="home" current={nav.view} origin={nav.origin} reduce={reduce} hold={!released} onProgress={reportProgress} domRef={homeRef}>
         <HomeScreen go={go} goSection={goSection} />
       </Screen>
 
-      <Screen name="collection" current={nav.view} origin={nav.origin} reduce={reduce} hold={!released} domRef={colRef}>
+      <Screen name="collection" current={nav.view} origin={nav.origin} reduce={reduce} hold={!released} onProgress={reportProgress} domRef={colRef}>
         <CollectionScreen catSlug={catSlug} go={go} active={nav.view === 'collection'} />
       </Screen>
 
-      <Screen name="product" current={nav.view} origin={nav.origin} reduce={reduce} hold={!released} domRef={prodRef}>
+      <Screen name="product" current={nav.view} origin={nav.origin} reduce={reduce} hold={!released} onProgress={reportProgress} domRef={prodRef}>
         <ProductScreen productId={productId} prev={nav.prev} go={go} back={back} />
       </Screen>
 

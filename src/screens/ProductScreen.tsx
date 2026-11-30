@@ -9,6 +9,7 @@ import { OrderButton } from '../components/OrderButton';
 import { Photo } from '../components/Photo';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
+import { ZoomablePhoto } from '../components/ProductZoom';
 import { EASE_OUT, SPRING } from '../motion';
 
 interface Props {
@@ -41,7 +42,9 @@ export const ProductScreen = memo(function ProductScreen({ productId, prev, go, 
 
         <div className="split split--flip product__grid">
           <Reveal className={product.cutout ? 'product__photo product__photo--cutout' : 'product__photo'}>
-            <Photo src={photoUrl(product.id) ?? ''} alt={product.name} focus={product.focus} cutout={product.cutout} eager />
+            <ZoomablePhoto name={product.name}>
+              <Photo src={photoUrl(product.id) ?? ''} alt={product.name} focus={product.focus} cutout={product.cutout} eager />
+            </ZoomablePhoto>
           </Reveal>
 
           <Reveal className="product__info" delay={0.08}>

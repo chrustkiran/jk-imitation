@@ -41,7 +41,7 @@ export const CollectionScreen = memo(function CollectionScreen({ catSlug, go, ac
       <div className="header-spacer" />
       <div className="container page">
         <nav aria-label="Breadcrumb">
-          <button type="button" className="crumb" onClick={() => go('/')}>
+          <button type="button" className="crumb" onClick={(e) => go('/', e, { top: true })}>
             <ChevronLeft />
             Home
           </button>

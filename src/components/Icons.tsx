@@ -22,3 +22,12 @@ export const ChevronLeft = (p: SVGProps<SVGSVGElement>) => (
     <path d="M14.5 5.5 8 12l6.5 6.5" />
   </svg>
 );
+
+/** A magnifying glass with a plus (or a minus when `out`): the zoom button and its hint. */
+export const ZoomIcon = ({ out, ...p }: SVGProps<SVGSVGElement> & { out?: boolean }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" strokeWidth={2} {...base} {...p}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16l4.5 4.5" />
+    <path d={out ? 'M8.5 11h5' : 'M11 8.5v5M8.5 11h5'} />
+  </svg>
+);
